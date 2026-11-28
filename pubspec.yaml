@@ -1,0 +1,29 @@
+name: unito_flutter_app
+description: "A fast, modern native client for University of Turin (UniTo) using Cineca MyEsse3 APIs."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.10.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^2.5.1
+  dio: ^5.4.3+1
+  flutter_secure_storage: ^9.2.2
+  shared_preferences: ^2.2.3
+  app_links: ^6.1.1
+  url_launcher: ^6.3.0
+  fl_chart: ^0.68.0
+  intl: ^0.19.0
+  google_fonts: ^6.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
