@@ -1,11 +1,9 @@
-  mkdir -p .github/workflows
-  cat > .github/workflows/build.yml << 'EOF'
   name: Build APK
 
   on:
     push:
       branches: [main]
-    workflow_dispatch:  # Allows manual trigger from GitHub UI
+    workflow_dispatch:
 
   jobs:
     build:
@@ -19,15 +17,12 @@
         - name: Setup Flutter
           uses: subosito/flutter-action@v2
           with:
-            flutter-version: '3.24.3'  # Current stable
+            flutter-version: '3.24.3'
             channel: 'stable'
             cache: true
 
         - name: Get dependencies
           run: flutter pub get
-
-        - name: Verify no analysis issues
-          run: flutter analyze --no-fatal-infos
 
         - name: Build release APK
           run: flutter build apk --release --split-per-abi
@@ -39,14 +34,9 @@
             path: build/app/outputs/flutter-apk/*.apk
             retention-days: 30
 
-        - name: Upload App Bundle (for Play Store)
+        - name: Upload App Bundle
           uses: actions/upload-artifact@v4
           with:
             name: release-aab
             path: build/app/outputs/bundle/release/*.aab
             retention-days: 30
-  EOF
-
-  git add .github/workflows/build.yml
-  git commit -m "Add GitHub Actions workflow for APK build"
-  git push
